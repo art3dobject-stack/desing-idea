@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Design Idéa — Full Engine</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; }
+    h1 { font-size: 24px; margin-bottom: 4px; }
+    h2 { font-size: 18px; margin-top: 24px; }
+    label { display: block; margin: 8px 0 4px; }
+    input, select, button { padding: 6px 10px; font-size: 14px; }
+    .block { margin-top: 16px; padding-top: 12px; border-top: 1px solid #000; }
+    .output { margin-top: 12px; padding: 10px; border: 1px solid #000; white-space: pre-wrap; }
+    .cols { display: flex; gap: 16px; flex-wrap: wrap; }
+    .col { flex: 1 1 280px; }
+  </style>
+</head>
+<body>
+
+  <h1>DESIGN IDÉA</h1>
+  <strong>Full Engine — Génération + Interprétation</strong>
+
+  <!-- MODULE 1 : GÉNÉRATION DU TRIPLET -->
+  <div class="block">
+    <h2>1. Génération du triplet A–B–C</h2>
+
+    <label for="modeGen">Mode de génération :</label>
+    <select id="modeGen">
+      <option value="MANUEL">MANUEL (sélection)</option>
+      <option value="ALEATOIRE">AUTOMATIQUE (aléatoire)</option>
+    </select>
+
+    <div id="manualZone">
+      <label for="dyn">A — Dynamique</label>
+      <select id="dyn">
+        <option>Transformation</option>
+        <option>Mouvement</option>
+        <option>Force</option>
+        <option>Déformation</option>
+        <option>Transition</option>
+        <option>Interaction</option>
+        <option>Structure</option>
+        <option>Trajectoire</option>
+        <option>Équilibre</option>
+        <option>Tension</option>
+      </select>
+
+      <label for="form">B — Forme</label>
+      <select id="form">
+        <option>Géométrie</option>
+        <option>Modularité</option>
+        <option>Composition</option>
+        <option>Symétrie</option>
+        <option>Réseau</option>
+        <option>Hiérarchie</option>
+        <option>Pattern</option>
+        <option>Segmentation</option>
+        <option>Itération</option>
+        <option>Structure</option>
+      </select>
+
+      <label for="morph">C — Morphologie</label>
+      <select id="morph">
+        <option>Organisation</option>
+        <option>Structure</option>
+        <option>Réseau</option>
+        <option>Module</option>
+        <option>Axe</option>
+        <option>Ramification</option>
+        <option>Cellularité</option>
+        <option>Topologie</option>
+        <option>Hiérarchie</option>
+        <option>Distribution</option>
+      </select>
+    </div>
+
+    <button id="generate">GÉNÉRER LE TRIPLET</button>
+
+    <div id="tripletOut" class="output"></div>
+  </div>
+
+  <!-- MODULE 2 : INTERPRÉTATION DOUBLE -->
+  <div class="block">
+    <h2>2. Interprétation — Design produit & Art conceptuel</h2>
+    <button id="interpret">INTERPRÉTER LE TRIPLET</button>
+
+    <div class="cols">
+      <div class="col">
+        <h3>Design produit</h3>
+        <div id="prodOut" class="output"></div>
+      </div>
+      <div class="col">
+        <h3>Art conceptuel</h3>
+        <div id="artOut" class="output"></div>
+      </div>
+    </div>
+  </div>
+
+<div class="block">
+  <h2>3. Génération d’un brief d’objet (version ouverte)</h2>
+
+  <label for="objetType">Type d’objet :</label>
+  <select id="objetType">
+    <option>Lampe</option>
+    <option>Table</option>
+    <option>Chaise</option>
+    <option>Meuble</option>
+    <option>Étagère</option>
+    <option>Fauteuil</option>
+    <option>Objet décoratif</option>
+  </select>
+
+  <button id="genObjet">GÉNÉRER LE BRIEF OUVERT</button>
+
+  <div id="objetOut" class="output"></div>
+
+<div class="block">
+  <h2>4. Variations & Familles d’objets</h2>
+
+  <label for="objetType4">Type d’objet de départ :</label>
+  <select id="objetType4">
+    <option>Lampe</option>
+    <option>Table</option>
+    <option>Chaise</option>
+    <option>Meuble</option>
+    <option>Étagère</option>
+    <option>Fauteuil</option>
+    <option>Objet décoratif</option>
+  </select>
+
+  <button id="genVariations">GÉNÉRER LES VARIATIONS</button>
+
+  <div id="variationsOut" class="output"></div>
+</div>
+
+</div>
+
+<script>
+  document.getElementById("genObjet").addEventListener("click", function () {
+    const A = currentTriplet.A;
+    const B = currentTriplet.B;
+    const C = currentTriplet.C;
+
+    const type = document.getElementById("objetType").value;
+
+    if (!A || !B || !C) {
+      document.getElementById("objetOut").textContent =
+        "Aucun triplet défini. Génère d’abord un triplet.";
+      return;
+    }
+
+    let txt = "";
+    txt += "OBJET : " + type + "\n";
+    txt += "TRIPLET : " + A + " × " + B + " × " + C + "\n\n";
+
+    txt += "BRIEF OUVERT :\n";
+    txt += "Une " + type.toLowerCase() + " inspirée par la dynamique de « " + A.toLowerCase() + " »,\n";
+    txt += "explorant des formes liées à « " + B.toLowerCase() + " »,\n";
+    txt += "et une organisation évoquant « " + C.toLowerCase() + " ».\n\n";
+
+    txt += "L’objectif n’est pas de définir une forme précise, mais d’ouvrir un terrain\n";
+    txt += "d’expérimentation visuelle où l’IA peut interpréter librement ces notions.\n";
+    txt += "Elle peut dériver, abstraire, transformer ou réinventer selon sa propre logique.\n";
+
+    document.getElementById("objetOut").textContent = txt;
+  });
+</script>
+
+
+
+
+  <script>
+    const A_LIST = [
+      "Transformation","Mouvement","Force","Déformation","Transition",
+      "Interaction","Structure","Trajectoire","Équilibre","Tension"
+    ];
+    const B_LIST = [
+      "Géométrie","Modularité","Composition","Symétrie","Réseau",
+      "Hiérarchie","Pattern","Segmentation","Itération","Structure"
+    ];
+    const C_LIST = [
+      "Organisation","Structure","Réseau","Module","Axe",
+      "Ramification","Cellularité","Topologie","Hiérarchie","Distribution"
+    ];
+
+    const descProdA = {
+      "Transformation": "un produit qui change d’état, de configuration ou d’usage",
+      "Mouvement": "un produit dont l’usage implique un déplacement, une articulation ou une cinématique",
+      "Force": "un produit qui exprime ou gère des contraintes mécaniques",
+      "Déformation": "un produit capable de se plier, se tordre ou s’adapter",
+      "Transition": "un produit qui accompagne un passage d’un état à un autre",
+      "Interaction": "un produit qui réagit à l’utilisateur ou à son environnement",
+      "Structure": "un produit qui assume un rôle porteur ou de support",
+      "Trajectoire": "un produit guidé par une direction, un axe de mouvement",
+      "Équilibre": "un produit qui gère des forces opposées ou des stabilités",
+      "Tension": "un produit qui met en jeu des forces opposées ou latentes"
+    };
+    const descProdB = {
+      "Géométrie": "une géométrie claire, lisible, basée sur des formes définies",
+      "Modularité": "une structure composée de modules répétés ou combinables",
+      "Composition": "une organisation formelle basée sur l’assemblage de plusieurs parties",
+      "Symétrie": "une forme équilibrée, éventuellement miroir ou axiale",
+      "Réseau": "une forme faite de connexions multiples entre éléments",
+      "Hiérarchie": "une forme où certains éléments dominent ou organisent les autres",
+      "Pattern": "une répétition de motifs ou d’unités visuelles",
+      "Segmentation": "une forme découpée en segments distincts mais liés",
+      "Itération": "une forme issue de répétitions successives d’un même principe",
+      "Structure": "une forme qui exprime clairement son ossature ou sa charpente"
+    };
+    const descProdC = {
+      "Organisation": "une organisation interne claire des fonctions et composants",
+      "Structure": "une architecture interne porteuse et lisible",
+      "Réseau": "une organisation en maillage de composants interconnectés",
+      "Module": "une organisation basée sur des unités autonomes combinables",
+      "Axe": "une organisation alignée autour d’un axe principal",
+      "Ramification": "une organisation arborescente, qui se déploie en branches",
+      "Cellularité": "une organisation en cellules ou compartiments",
+      "Topologie": "une organisation basée sur les relations de proximité et de continuité",
+      "Hiérarchie": "une organisation avec niveaux de priorité ou d’importance",
+      "Distribution": "une organisation basée sur la répartition spatiale des éléments"
+    };
+
+    const descArtA = {
+      "Transformation": "un geste qui met en scène le changement et la métamorphose",
+      "Mouvement": "une œuvre qui implique déplacement, flux ou trajectoire",
+      "Force": "une œuvre qui matérialise des contraintes, pressions ou impacts",
+      "Déformation": "une œuvre qui tord, plie ou altère une forme initiale",
+      "Transition": "une œuvre qui explore le passage entre deux états",
+      "Interaction": "une œuvre qui réagit au public ou au contexte",
+      "Structure": "une œuvre qui expose son ossature, sa charpente conceptuelle",
+      "Trajectoire": "une œuvre qui guide le regard ou le corps dans un parcours",
+      "Équilibre": "une œuvre qui joue sur la stabilité et l’instabilité",
+      "Tension": "une œuvre qui met en scène des forces opposées ou latentes"
+    };
+    const descArtB = {
+      "Géométrie": "un langage plastique basé sur des formes nettes et définies",
+      "Modularité": "un langage fait de modules répétés ou combinés",
+      "Composition": "un agencement de plusieurs éléments en tension ou en harmonie",
+      "Symétrie": "un dispositif basé sur le miroir, l’axe ou l’équilibre",
+      "Réseau": "un ensemble de points, lignes ou nœuds interconnectés",
+      "Hiérarchie": "une mise en avant de certains éléments par rapport à d’autres",
+      "Pattern": "une répétition de motifs qui crée un champ visuel",
+      "Segmentation": "une fragmentation de l’œuvre en parties distinctes",
+      "Itération": "une répétition systématique d’un geste ou d’une forme",
+      "Structure": "une mise à nu de la charpente formelle de l’œuvre"
+    };
+    const descArtC = {
+      "Organisation": "une organisation interne lisible des éléments de l’œuvre",
+      "Structure": "une architecture interne qui soutient le dispositif",
+      "Réseau": "une morphologie en maillage, en constellation ou en grille",
+      "Module": "une œuvre composée d’unités autonomes combinables",
+      "Axe": "une organisation alignée sur une direction ou un vecteur",
+      "Ramification": "une morphologie arborescente, qui se déploie en branches",
+      "Cellularité": "une organisation en cellules, unités ou chambres",
+      "Topologie": "une organisation basée sur les continuités et connexions",
+      "Hiérarchie": "une organisation avec niveaux de lecture ou de priorité",
+      "Distribution": "une répartition spatiale des éléments dans l’espace"
+    };
+
+    let currentTriplet = { A: null, B: null, C: null };
+
+    document.getElementById("modeGen").addEventListener("change", function () {
+      const mode = this.value;
+      document.getElementById("manualZone").style.display =
+        mode === "MANUEL" ? "block" : "none";
+    });
+
+    document.getElementById("generate").addEventListener("click", function () {
+      const mode = document.getElementById("modeGen").value;
+      let A, B, C;
+
+      if (mode === "MANUEL") {
+        A = document.getElementById("dyn").value;
+        B = document.getElementById("form").value;
+        C = document.getElementById("morph").value;
+      } else {
+        A = A_LIST[Math.floor(Math.random() * A_LIST.length)];
+        B = B_LIST[Math.floor(Math.random() * B_LIST.length)];
+        C = C_LIST[Math.floor(Math.random() * C_LIST.length)];
+      }
+
+      currentTriplet = { A, B, C };
+
+      let txt = "";
+      txt += "TRIPLET GÉNÉRÉ :\n";
+      txt += "  A — DYNAMIQUE   : " + A + "\n";
+      txt += "  B — FORME       : " + B + "\n";
+      txt += "  C — MORPHOLOGIE : " + C + "\n";
+      document.getElementById("tripletOut").textContent = txt;
+    });
+
+    document.getElementById("interpret").addEventListener("click", function () {
+      const A = currentTriplet.A;
+      const B = currentTriplet.B;
+      const C = currentTriplet.C;
+
+      if (!A || !B || !C) {
+        document.getElementById("prodOut").textContent =
+          "Aucun triplet défini. Génère d’abord un triplet.";
+        document.getElementById("artOut").textContent =
+          "Aucun triplet défini. Génère d’abord un triplet.";
+        return;
+      }
+
+      // DESIGN PRODUIT
+      let prod = "";
+      prod += "TRIPLET : " + A + " × " + B + " × " + C + "\n\n";
+      prod += "INTENTION DE DESIGN PRODUIT :\n";
+      prod += "  Concevoir ";
+      prod += descProdA[A] || "un produit exprimant la dynamique « " + A + " »";
+      prod += ", avec ";
+      prod += descProdB[B] || "une forme basée sur « " + B + " »";
+      prod += ", et ";
+      prod += descProdC[C] || "une organisation interne de type « " + C + " »";
+      prod += ".\n\n";
+      prod += "FORMULE SYNTHÉTIQUE :\n";
+      prod += "  « Définir un produit qui manifeste " + A.toLowerCase() +
+              ", structuré par " + B.toLowerCase() +
+              ", et organisé selon " + C.toLowerCase() + ". »";
+      document.getElementById("prodOut").textContent = prod;
+
+      // ART CONCEPTUEL
+      let art = "";
+      art += "TRIPLET : " + A + " × " + B + " × " + C + "\n\n";
+      art += "INTENTION D’ART CONCEPTUEL :\n";
+      art += "  Développer ";
+      art += descArtA[A] || "un geste basé sur « " + A + " »";
+      art += ", en utilisant ";
+      art += descArtB[B] || "un langage plastique de type « " + B + " »";
+      art += ", avec ";
+      art += descArtC[C] || "une morphologie organisée selon « " + C + " »";
+      art += ".\n\n";
+      art += "FORMULE SYNTHÉTIQUE :\n";
+      art += "  « Exprimer " + A.toLowerCase() +
+              " à travers " + B.toLowerCase() +
+              " en organisant l’œuvre selon " + C.toLowerCase() + ". »";
+      document.getElementById("artOut").textContent = art;
+    });
+  </script>
+
+<script>
+  document.getElementById("genVariations").addEventListener("click", function () {
+    const A = currentTriplet.A;
+    const B = currentTriplet.B;
+    const C = currentTriplet.C;
+
+    const type = document.getElementById("objetType4").value;
+
+    if (!A || !B || !C) {
+      document.getElementById("variationsOut").textContent =
+        "Aucun triplet défini. Génère d’abord un triplet.";
+      return;
+    }
+
+    let txt = "";
+    txt += "OBJET DE DÉPART : " + type + "\n";
+    txt += "TRIPLET : " + A + " × " + B + " × " + C + "\n\n";
+
+    txt += "VARIATIONS INTERNES :\n";
+    txt += "• Une version qui explore une interprétation plus compacte du triplet.\n";
+    txt += "• Une version étirée ou allongée, jouant sur la dynamique de « " + A.toLowerCase() + " ».\n";
+    txt += "• Une version modulaire inspirée de « " + B.toLowerCase() + " ».\n";
+    txt += "• Une version plus organique ou expressive.\n\n";
+
+    txt += "VARIATIONS TYPOLOGIQUES :\n";
+    txt += "• Une déclinaison du concept en " + type.toLowerCase() + " murale.\n";
+    txt += "• Une version suspendue ou verticale.\n";
+    txt += "• Une version orientée vers un autre usage (ex : objet décoratif).\n";
+    txt += "• Une version qui change d’échelle (plus grande ou plus petite).\n\n";
+
+    txt += "VISION SYSTÉMIQUE :\n";
+    txt += "Une famille d’objets partageant la dynamique de « " + A.toLowerCase() + " »,\n";
+    txt += "un langage formel inspiré de « " + B.toLowerCase() + " »,\n";
+    txt += "et une organisation interne évoquant « " + C.toLowerCase() + " ».\n";
+    txt += "Chaque objet explore une facette différente du même univers conceptuel,\n";
+    txt += "sans imposer de forme finale, laissant place à l’expérimentation visuelle.\n";
+
+    document.getElementById("variationsOut").textContent = txt;
+  });
+</script>
+
+</body>
+</html>
